@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">✈ TravelMate</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#planner">Plan Trip</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <p class="tagline">YOUR JOURNEY, SIMPLIFIED</p>
+        <h1>Explore the world.<br>
+            <span>One trip at a time.</span>
+        </h1>
+        <p class="subtitle">
+            Plan your trips, manage your budget and discover
+            amazing destinations with TravelMate.
+        </p>
+    </section>
+
+    <section class="planner" id="planner">
+        <h2>Plan Your Next Trip</h2>
+        <p class="section-text">Enter your travel details below.</p>
+
+        <form id="tripForm">
+
+            <div class="form-group">
+                <label>Starting Location</label>
+                <input type="text" id="origin"
+                    placeholder="Example: Hyderabad" required>
+            </div>
+
+            <div class="form-group">
+                <label>Destination</label>
+                <input type="text" id="destination"
+                    placeholder="Where do you want to go?" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Number of Days</label>
+                    <input type="number" id="days"
+                        min="1" max="30" placeholder="3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Budget (₹)</label>
+                    <input type="number" id="budget"
+                        min="1" placeholder="10000" required>
+                </div>
+            </div>
+
+            <button type="submit" class="plan-btn">
+                Generate My Trip →
+            </button>
+
+        </form>
+    </section>
+
+    <section id="results" class="results" hidden>
+        <h2>Your Travel Plan</h2>
+        <div id="tripSummary"></div>
+        <div id="itinerary"></div>
+    </section>
+
+    <footer id="about">
+        <p>© 2026 TravelMate | Plan. Explore. Enjoy.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

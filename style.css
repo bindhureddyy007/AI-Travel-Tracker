@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    color: #253047;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    background: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #287c70;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #455166;
+    font-size: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 65px;
+    background: #e9f4f1;
+}
+
+.tagline {
+    color: #287c70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #287c70;
+}
+
+.subtitle {
+    max-width: 550px;
+    margin: auto;
+    line-height: 1.7;
+    color: #687386;
+}
+
+.planner {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.planner h2, .results h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.section-text {
+    color: #84909e;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3e9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #287c70;
+}
+
+.form-row {
+    display: flex;
+    gap: 18px;
+}
+
+.plan-btn {
+    width: 100%;
+    padding: 15px;
+    background: #287c70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.plan-btn:hover {
+    background: #20665c;
+}
+
+.results {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.summary {
+    background: #e9f4f1;
+    padding: 22px;
+    border-radius: 10px;
+    margin: 20px 0;
+    line-height: 2;
+}
+
+.day-card {
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid #e3e9ee;
+}
+
+.day-card h3 {
+    color: #287c70;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #84909e;
+    background: white;
+    margin-top: 60px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .planner {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+
+    .results {
+        margin: 20px 15px;
+        padding: 10px;
+    }
+}
