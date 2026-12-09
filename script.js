@@ -266,25 +266,58 @@ function showItinerary(
 
     tripResults.appendChild(totalBudget);
 
-    for (let day = 1; day <= days; day++) {
-        const dayCard = document.createElement("div");
-        dayCard.className = "day-card";
+   
+for (let day = 1; day <= days; day++) {
+    const dayCard = document.createElement("div");
+    dayCard.className = "day-card";
 
-        const dayHeading = document.createElement("h3");
-        dayHeading.textContent = "Day " + day;
+    const dayHeading = document.createElement("h3");
+    dayHeading.textContent = "Day " + day;
 
-        const activity = document.createElement("p");
-        const placeIndex = (day - 1) % place.places.length;
+    dayCard.appendChild(dayHeading);
 
-        activity.textContent =
-            "Visit: " + place.places[placeIndex];
+    const startIndex = (day - 1) * 3;
+    const dailyPlaces = place.places.slice(startIndex, startIndex + 3);
 
-        dayCard.appendChild(dayHeading);
-        dayCard.appendChild(activity);
-
-        tripResults.appendChild(dayCard);
+    if (dailyPlaces.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No more places available for this day.";
+        dayCard.appendChild(message);
     }
 
+    dailyPlaces.forEach((placeInfo) => {
+        const placeCard = document.createElement("div");
+        placeCard.className = "recommendation-card";
+
+        const placeName = placeInfo.split(" — ")[0];
+        const address = placeInfo.includes(" — ")
+            ? placeInfo.split(" — ").slice(1).join(" — ")
+            : "";
+
+        const name = document.createElement("h4");
+        name.textContent = placeName;
+
+        const addressText = document.createElement("p");
+        addressText.textContent = address || "Address unavailable";
+
+        const mapLink = document.createElement("a");
+        mapLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(placeInfo);
+
+        mapLink.textContent = "View on Google Maps";
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+
+        placeCard.appendChild(name);
+        placeCard.appendChild(addressText);
+        placeCard.appendChild(mapLink);
+
+        dayCard.appendChild(placeCard);
+    });
+
+    tripResults.appendChild(dayCard);
+}
 
     // Google Maps Integration
     const mapSection = document.getElementById("mapSection");
