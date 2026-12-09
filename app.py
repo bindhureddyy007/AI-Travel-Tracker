@@ -3,9 +3,9 @@ import os
 import requests
 
 from flask import Flask, request, jsonify, send_from_directory
-
+from flask_cors import CORS
 app = Flask(__name__)
-
+CORS(app)
 # API key will be stored in hosting environment variables
 GEOAPIFY_API_KEY = os.environ.get("GEOAPIFY_API_KEY")
 
