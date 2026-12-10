@@ -285,36 +285,42 @@ for (let day = 1; day <= days; day++) {
         dayCard.appendChild(message);
     }
 
-    dailyPlaces.forEach((placeInfo) => {
-        const placeCard = document.createElement("div");
-        placeCard.className = "recommendation-card";
 
-        const placeName = placeInfo.split(" — ")[0];
-        const address = placeInfo.includes(" — ")
-            ? placeInfo.split(" — ").slice(1).join(" — ")
-            : "";
+        
+dailyPlaces.forEach((placeInfo , index) => {
+    const placeCard = document.createElement("div");
+    placeCard.className = "recommendation-card";
+    const timeSlots = ["Morning", "Afternoon", "Evening"];
 
-        const name = document.createElement("h4");
-        name.textContent = placeName;
+const visitTime = document.createElement("p");
+visitTime.textContent = "Suggested Time: " + timeSlots[index];
+    const name = document.createElement("h4");
+    name.textContent = placeInfo.name;
 
-        const addressText = document.createElement("p");
-        addressText.textContent = address || "Address unavailable";
+    const addressText = document.createElement("p");
+    addressText.textContent = "Address: " + placeInfo.address;
 
-        const mapLink = document.createElement("a");
-        mapLink.href =
-            "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(placeInfo);
+    const categoryText = document.createElement("p");
+    categoryText.textContent =
+        "Category: " + (placeInfo.category || "General");
 
-        mapLink.textContent = "View on Google Maps";
-        mapLink.target = "_blank";
-        mapLink.rel = "noopener noreferrer";
+    const mapLink = document.createElement("a");
+    mapLink.href =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(placeInfo.name + " " + placeInfo.address);
 
-        placeCard.appendChild(name);
-        placeCard.appendChild(addressText);
-        placeCard.appendChild(mapLink);
+    mapLink.textContent = "View on Google Maps";
+    mapLink.target = "_blank";
+    mapLink.rel = "noopener noreferrer";
+    placeCard.appendChild(visitTime);
+    placeCard.appendChild(name);
+    placeCard.appendChild(addressText);
+    placeCard.appendChild(categoryText);
+    placeCard.appendChild(mapLink);
 
-        dayCard.appendChild(placeCard);
-    });
+    dayCard.appendChild(placeCard);
+});
+
 
     tripResults.appendChild(dayCard);
 }
@@ -657,10 +663,11 @@ async function fetchDestinationPlaces(destination, interest) {
             throw new Error(data.error || "Unable to fetch places");
         }
 
-        return (data.places || []).map(place =>
-            place.name + (place.address ? " — " + place.address : "")
-        );
-
+        return (data.places || []).map(place => ({
+    name: place.name,
+    address: place.address || "Address unavailable",
+    category: (place.category || []).join(", ")
+}));
     } catch (error) {
         console.error("Geoapify Error:", error);
         return [];
