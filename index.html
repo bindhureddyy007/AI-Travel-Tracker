@@ -64,7 +64,67 @@
         <section id="tripSection" class="results" hidden>
             <h2>Your Trip Itinerary</h2>
             <div id="tripResults"></div>
+
+            <div id="mapSection" class="map-section" hidden>
+                <h2>Explore Your Destination</h2>
+
+                <p>View your destination on Google Maps.</p>
+
+                <iframe
+                    id="destinationMap"
+                    title="Destination Map"
+                    width="100%"
+                    height="350"
+                    style="border:0; border-radius:12px;"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+
+                <a id="directionsLink"
+                   class="map-button"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Get Directions on Google Maps
+                </a>
+            </div>
         </section>
+     
+    <section id="savedTripsSection" class="results">
+    <h2>My Saved Trips</h2>
+    <div id="savedTripsList"></div>
+    </section>
+   
+<section id="expenseSection" class="results">
+    <h2>Travel Expense Tracker</h2>
+
+    <form id="expenseForm">
+        <label for="expenseName">Expense Name</label>
+        <input type="text" id="expenseName"
+            placeholder="Example: Hotel Booking" required>
+
+        <label for="expenseCategory">Category</label>
+        <select id="expenseCategory" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="expenseAmount">Amount (₹)</label>
+        <input type="number" id="expenseAmount"
+            min="1" placeholder="Enter amount" required>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h3 id="totalExpense">Total Expenses: ₹0</h3>
+    <h3 id="remainingBudget">Remaining Budget: ₹0</h3>
+    <div id="expenseList"></div>
+</section>
 
     </main>
 
