@@ -267,63 +267,153 @@ function showItinerary(
     tripResults.appendChild(totalBudget);
 
    
-for (let day = 1; day <= days; day++) {
-    const dayCard = document.createElement("div");
-    dayCard.className = "day-card";
-
-    const dayHeading = document.createElement("h3");
-    dayHeading.textContent = "Day " + day;
-
-    dayCard.appendChild(dayHeading);
-
-    const startIndex = (day - 1) * 3;
-    const dailyPlaces = place.places.slice(startIndex, startIndex + 3);
-
-    if (dailyPlaces.length === 0) {
-        const message = document.createElement("p");
-        message.textContent = "No more places available for this day.";
-        dayCard.appendChild(message);
-    }
 
 
-        
-dailyPlaces.forEach((placeInfo , index) => {
-    const placeCard = document.createElement("div");
-    placeCard.className = "recommendation-card";
-    const timeSlots = ["Morning", "Afternoon", "Evening"];
+const selectionHeading = document.createElement("h3");
+selectionHeading.textContent = "Choose Places for Each Day";
+tripResults.appendChild(selectionHeading);
 
-const visitTime = document.createElement("p");
-visitTime.textContent = "Suggested Time: " + timeSlots[index];
+const selectionList = document.createElement("div");
+const placeAssignments = [];
+
+place.places.forEach((placeInfo, index) => {
+    const card = document.createElement("div");
+    card.className = "recommendation-card";
+
     const name = document.createElement("h4");
     name.textContent = placeInfo.name;
 
-    const addressText = document.createElement("p");
-    addressText.textContent = "Address: " + placeInfo.address;
+    const daySelect = document.createElement("select");
 
-    const categoryText = document.createElement("p");
-    categoryText.textContent =
-        "Category: " + (placeInfo.category || "General");
+    for (let day = 1; day <= days; day++) {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = "Day " + day;
+        daySelect.appendChild(option);
+    }
 
-    const mapLink = document.createElement("a");
-    mapLink.href =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(placeInfo.name + " " + placeInfo.address);
+    daySelect.value = Math.min(
+        Math.floor(index / 3) + 1,
+        days
+    );
 
-    mapLink.textContent = "View on Google Maps";
-    mapLink.target = "_blank";
-    mapLink.rel = "noopener noreferrer";
-    placeCard.appendChild(visitTime);
-    placeCard.appendChild(name);
-    placeCard.appendChild(addressText);
-    placeCard.appendChild(categoryText);
-    placeCard.appendChild(mapLink);
+    card.appendChild(name);
+    card.appendChild(daySelect);
+    selectionList.appendChild(card);
 
-    dayCard.appendChild(placeCard);
+    placeAssignments.push({
+        place: placeInfo,
+        selector: daySelect
+    });
 });
 
+tripResults.appendChild(selectionList);
 
-    tripResults.appendChild(dayCard);
+const generateButton = document.createElement("button");
+generateButton.textContent = "Generate My Itinerary";
+
+const itineraryOutput = document.createElement("div");
+tripResults.appendChild(generateButton);
+tripResults.appendChild(itineraryOutput);
+
+generateButton.addEventListener("click", function () {
+    itineraryOutput.innerHTML = "";
+    const placesPerDay = 3;
+const totalMainPlaces = days * placesPerDay;
+
+const overflowPlaces = [];
+
+    for (let day = 1; day <= days; day++) {
+        const dayCard = document.createElement("div");
+        dayCard.className = "day-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Day " + day;
+        dayCard.appendChild(heading);
+
+      const allSelectedPlaces = placeAssignments.filter(
+    item => Number(item.selector.value) === day
+);
+
+const selectedPlaces = allSelectedPlaces.slice(0, 3);
+
+overflowPlaces.push(
+    ...allSelectedPlaces.slice(3).map(item => item.place)
+);
+
+        if (selectedPlaces.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No places selected for this day.";
+            dayCard.appendChild(message);
+        }
+
+        selectedPlaces.forEach(item => {
+            const info = item.place;
+
+            const name = document.createElement("h4");
+            const timeSlots = ["Morning", "Afternoon", "Evening"];
+
+const visitTime = document.createElement("p");
+visitTime.textContent =
+    "Suggested Time: " + timeSlots[selectedPlaces.indexOf(item) % 3];
+            name.textContent = info.name;
+
+            const address = document.createElement("p");
+            address.textContent = "Address: " + info.address;
+
+            const category = document.createElement("p");
+            category.textContent =
+                "Category: " + (info.category || "General");
+
+            const mapLink = document.createElement("a");
+            mapLink.href =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(info.name + " " + info.address);
+
+            mapLink.textContent = "View on Google Maps";
+            mapLink.target = "_blank";
+            mapLink.rel = "noopener noreferrer";
+
+            dayCard.appendChild(name);
+            dayCard.appendChild(visitTime);
+            dayCard.appendChild(address);
+            dayCard.appendChild(category);
+            dayCard.appendChild(mapLink);
+        });
+
+        itineraryOutput.appendChild(dayCard);
+    }
+    if (overflowPlaces.length > 0) {
+    const otherHeading = document.createElement("h3");
+    otherHeading.textContent = "Other Recommended Places";
+    itineraryOutput.appendChild(otherHeading);
+
+    overflowPlaces.forEach(placeInfo => {
+        const card = document.createElement("div");
+        card.className = "recommendation-card";
+
+        const name = document.createElement("h4");
+        name.textContent = placeInfo.name;
+
+        const address = document.createElement("p");
+        address.textContent = "Address: " + placeInfo.address;
+
+        const mapLink = document.createElement("a");
+        mapLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(placeInfo.name + " " + placeInfo.address);
+        mapLink.textContent = "View on Google Maps";
+        mapLink.target = "_blank";
+
+        card.appendChild(name);
+        card.appendChild(address);
+        card.appendChild(mapLink);
+
+        itineraryOutput.appendChild(card);
+    });
 }
+});
+
 
     // Google Maps Integration
     const mapSection = document.getElementById("mapSection");
@@ -516,7 +606,7 @@ function displayExpenses() {
         total += expense.amount;
 
         const card = document.createElement("div");
-        card.className = "recommendation-card";
+        card.className = "expense-card";
 
         const name = document.createElement("h3");
         name.textContent = expense.name;
