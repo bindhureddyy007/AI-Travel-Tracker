@@ -161,6 +161,6 @@ The main objective of AI Travel Tracker is to simplify travel planning by combin
 
 ## 👩‍💻 Developed By
 
-**Bindhu Reddy Kandi**
+**Hima Bindu**
 
 GitHub: https://github.com/bindhureddyy007
