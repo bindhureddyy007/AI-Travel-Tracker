@@ -5,61 +5,91 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #123c69;
+    --secondary: #2a9d8f;
+    --dark: #172b4d;
+    --text: #526174;
+    --light: #f3f7fb;
+    --white: #ffffff;
+    --border: #e1e8f0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #263238;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
     line-height: 1.6;
 }
 
+/* HEADER */
+
 .header {
-    background: linear-gradient(135deg, #123c69, #2a9d8f);
+    background: linear-gradient(120deg, #102f50, #123c69, #2a9d8f);
     color: white;
     text-align: center;
-    padding: 35px 20px;
+    padding: 55px 20px;
 }
 
 .header h1 {
-    font-size: 36px;
-    margin-bottom: 5px;
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
 }
 
 .header p {
     font-size: 16px;
+    color: #e1f5f2;
 }
+
+/* MAIN CONTAINER */
 
 .container {
     width: 90%;
-    max-width: 850px;
-    margin: 30px auto;
+    max-width: 1050px;
+    margin: 35px auto;
 }
+
+/* HERO SECTION */
 
 .hero {
     text-align: center;
-    padding: 25px 15px;
-    margin-bottom: 25px;
+    padding: 30px 15px;
+    margin-bottom: 20px;
 }
 
 .hero h2 {
-    color: #123c69;
-    font-size: 28px;
+    color: var(--primary);
+    font-size: 30px;
     margin-bottom: 10px;
 }
 
+.hero p {
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* PLANNER AND RESULTS */
+
 .planner,
 .results {
-    background: white;
-    padding: 30px;
-    margin-bottom: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    background: var(--white);
+    padding: 32px;
+    margin-bottom: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(18, 60, 105, 0.07);
 }
 
 .planner h2,
 .results h2 {
-    color: #123c69;
+    color: var(--primary);
+    font-size: 23px;
     margin-bottom: 20px;
 }
+
+/* FORM ELEMENTS */
 
 form {
     display: flex;
@@ -67,92 +97,296 @@ form {
 }
 
 label {
-    font-weight: bold;
-    margin: 12px 0 6px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 14px 0 7px;
 }
 
 input,
-select {
+select,
+textarea {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #ccd5df;
-    border-radius: 7px;
+    padding: 14px;
+    border: 1px solid #d5deea;
+    border-radius: 10px;
     font-size: 15px;
-    background: white;
+    background: #fbfdff;
+    color: var(--dark);
+    transition: 0.2s ease;
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
     outline: none;
-    border-color: #2a9d8f;
-    box-shadow: 0 0 4px rgba(42, 157, 143, 0.3);
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+    background: white;
 }
 
+/* BUTTONS */
+
 button {
-    background: #2a9d8f;
+    background: linear-gradient(135deg, #2a9d8f, #218579);
     color: white;
     border: none;
-    padding: 13px 20px;
-    border-radius: 7px;
+    padding: 13px 22px;
+    border-radius: 9px;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 650;
     cursor: pointer;
     margin-top: 18px;
-    transition: 0.3s;
+    transition: 0.25s ease;
 }
 
 button:hover {
-    background: #20796f;
+    background: #176f66;
     transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(42, 157, 143, 0.2);
 }
 
-.recommendation-card,
+/* DAY-WISE ITINERARY */
+
 .day-card {
+    background: #ffffff;
+    border: 1px solid #dce8ee;
+    border-left: 5px solid var(--secondary);
+    border-radius: 13px;
+    padding: 22px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(18, 60, 105, 0.05);
+}
+
+.day-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+/* PLACE CARDS */
+
+.recommendation-card {
     background: #f7fafc;
-    border: 1px solid #e1e8ef;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 15px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+    transition: 0.2s ease;
+}
+
+.recommendation-card:hover {
+    border-color: #8bcac1;
+    box-shadow: 0 5px 16px rgba(18, 60, 105, 0.07);
 }
 
 .recommendation-card h3,
-.day-card h3 {
-    color: #123c69;
+.recommendation-card h4 {
+    color: var(--primary);
     margin-bottom: 8px;
+    font-size: 17px;
 }
 
 .recommendation-card p,
 .day-card p {
-    margin: 6px 0;
-}
-
-footer {
-    background: #123c69;
-    color: white;
-    text-align: center;
-    padding: 20px;
+    color: var(--text);
+    margin: 7px 0;
     font-size: 14px;
 }
+
+/* LINKS */
+
+a {
+    color: #168477;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* GENERAL HEADINGS */
+
+h3 {
+    color: var(--primary);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102f50;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+/* HIDDEN ELEMENTS */
 
 [hidden] {
     display: none !important;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
+    .header {
+        padding: 40px 15px;
+    }
+
     .header h1 {
-        font-size: 28px;
+        font-size: 29px;
     }
 
     .hero h2 {
         font-size: 23px;
     }
 
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
     .planner,
     .results {
         padding: 20px;
+        border-radius: 13px;
     }
 
-    .container {
-        width: 94%;
+    .day-card {
+        padding: 16px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* EXPENSE TRACKER DASHBOARD */
+
+#expenseSection {
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 18px;
+    padding: 32px;
+}
+
+#expenseSection h2 {
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+#expenseForm {
+    background: #f7fafc;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #e1e8f0;
+    margin-bottom: 25px;
+}
+
+#expenseForm button {
+    background: linear-gradient(135deg, #123c69, #2a9d8f);
+}
+
+#totalExpense,
+#remainingBudget {
+    display: inline-block;
+    width: calc(50% - 10px);
+    padding: 20px;
+    margin: 8px 5px 18px 0;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+#totalExpense {
+    background: #eaf2ff;
+    color: #123c69;
+    border: 1px solid #d5e4fa;
+}
+
+#remainingBudget {
+    background: #e8f7f2;
+    color: #18765f;
+    border: 1px solid #ccece0;
+}
+
+#expenseList {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    #expenseSection {
+        padding: 20px;
+    }
+
+    #totalExpense,
+    #remainingBudget {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    #expenseForm {
+        padding: 16px;
+    }
+}
+
+/* INDIVIDUAL EXPENSE CARDS */
+
+.expense-card {
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-left: 5px solid #2a9d8f;
+    border-radius: 13px;
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow: 0 4px 14px rgba(18, 60, 105, 0.06);
+    transition: 0.25s ease;
+}
+
+.expense-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(18, 60, 105, 0.1);
+}
+
+.expense-card h3 {
+    color: #123c69;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.expense-card p {
+    color: #526174;
+    margin: 7px 0;
+    font-size: 15px;
+}
+
+.expense-card button {
+    display: inline-block;
+    width: auto;
+    margin: 12px 10px 0 0;
+    padding: 10px 17px;
+}
+
+.expense-card button:last-child {
+    background: #dc5353;
+}
+
+.expense-card button:last-child:hover {
+    background: #b83232;
+}
+
+@media (max-width: 600px) {
+    .expense-card {
+        padding: 17px;
+    }
+
+    .expense-card button {
+        width: 100%;
+        margin-right: 0;
     }
 }
