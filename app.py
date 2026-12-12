@@ -144,7 +144,8 @@ def ai_summary():
             })
 
   
-prompt = f"""You are an expert travel planning assistant.
+
+    prompt = f"""You are an expert travel planning assistant.
 
 Create a practical day-wise travel itinerary.
 
@@ -195,8 +196,6 @@ IMPORTANT RULES:
 6. Keep the response under 350 words.
 7. Treat all budget amounts as estimates."""
 
-
-    
     try:
         ai_response = requests.post(
             GEMINI_URL,
@@ -218,7 +217,5 @@ IMPORTANT RULES:
     except (requests.RequestException, KeyError, IndexError, TypeError, ValueError):
         app.logger.exception("Gemini AI request failed")
         return jsonify({"error": "AI service unavailable. Please try again."}), 502
-
-
 if __name__ == "__main__":
     app.run(debug=True)
