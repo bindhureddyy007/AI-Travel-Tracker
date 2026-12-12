@@ -327,10 +327,10 @@ const aiSection = document.createElement("section");
 aiSection.className = "ai-section";
 
 const aiHeading = document.createElement("h3");
-aiHeading.textContent = "AI Travel Assistant";
+aiHeading.textContent = "AI Itinerary Generator";
 
 const aiDescription = document.createElement("p");
-aiDescription.textContent = "Get a trip summary, practical travel tips and a suggested budget split based on your trip details.";
+aiDescription.textContent = "Generate a personalized day-wise itinerary, travel tips and budget suggestions using AI.";
 
 const aiButton = document.createElement("button");
 aiButton.type = "button";
@@ -345,7 +345,7 @@ aiSection.appendChild(aiHeading);
 aiSection.appendChild(aiDescription);
 aiSection.appendChild(aiButton);
 aiSection.appendChild(aiOutput);
-tripResults.appendChild(aiSection);
+tripResults.prepend(aiSection);
 
 aiButton.addEventListener("click", async function () {
     aiButton.disabled = true;
