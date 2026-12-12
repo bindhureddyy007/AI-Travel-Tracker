@@ -394,8 +394,45 @@ if (!response.ok) {
     throw new Error(data.error || "Unable to generate AI advice.");
 }
 
-        aiOutput.textContent = data.summary || "No AI advice was returned.";
-        aiOutput.classList.add("ai-output-ready");
+        
+const summary = data.summary || "No AI advice was returned.";
+
+aiOutput.textContent = summary;
+aiOutput.classList.add("ai-output-ready");
+
+// Create Google Maps links for places in the AI itinerary
+const matchedPlaces = aiPlaces.filter(place =>
+    place.name &&
+    summary.toLowerCase().includes(place.name.toLowerCase())
+);
+
+if (matchedPlaces.length > 0) {
+    const mapsContainer = document.createElement("div");
+    mapsContainer.className = "ai-maps-links";
+
+    const mapsHeading = document.createElement("h3");
+    mapsHeading.textContent = "Explore Places on Google Maps";
+    mapsContainer.appendChild(mapsHeading);
+
+    matchedPlaces.forEach(place => {
+        const mapLink = document.createElement("a");
+
+        mapLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(place.name + " " + (place.address || ""));
+
+        mapLink.textContent =
+            "📍 " + place.name + " - View on Google Maps";
+
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+
+        mapsContainer.appendChild(mapLink);
+    });
+
+    aiOutput.appendChild(mapsContainer);
+}
+
     } catch (error) {
         aiOutput.textContent = error.message || "AI service unavailable. Please try again.";
         aiOutput.classList.remove("ai-output-ready");
