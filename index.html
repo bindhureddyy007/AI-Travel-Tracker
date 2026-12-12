@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Travel Tracker</title>
+    <title>TravelMate | AI Travel Planner</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
         <h1>TravelMate</h1>
-        <p>Your Smart AI Travel Planner</p>
+        <p>Your AI-Powered Travel Planner</p>
     </header>
 
     <main class="container">
-
         <section class="hero">
             <h2>Discover Your Next Adventure!</h2>
             <p>Find destinations that match your budget, interests and travel days.</p>
@@ -23,33 +21,27 @@
 
         <section class="planner">
             <h2>Plan Your Trip</h2>
-
             <form id="tripForm">
-
                 <label for="origin">Starting Location</label>
-                <input type="text" id="origin"
-                    placeholder="Example: Hyderabad" required>
+                <input type="text" id="origin" placeholder="Example: Hyderabad" required>
 
                 <label for="destination">Destination (Optional)</label>
-                <input type="text" id="destination"
-                    placeholder="Leave blank for destination suggestions">
+                <input type="text" id="destination" placeholder="Leave blank for destination suggestions">
 
                 <label for="days">Number of Days</label>
-                <input type="number" id="days"
-                    min="1" max="30" placeholder="Example: 3" required>
+                <input type="number" id="days" min="1" max="30" placeholder="Example: 3" required>
 
                 <label for="budget">Total Budget (₹)</label>
-                <input type="number" id="budget"
-                    min="1" placeholder="Example: 10000" required>
+                <input type="number" id="budget" min="1" placeholder="Example: 10000" required>
 
                 <label for="interest">Travel Interest</label>
                 <select id="interest" required>
                     <option value="">Choose your interest</option>
-                    <option value="nature">Nature & Hills</option>
+                    <option value="nature">Nature &amp; Hills</option>
                     <option value="beach">Beaches</option>
                     <option value="adventure">Adventure</option>
-                    <option value="history">History & Culture</option>
-                    <option value="city">City & Shopping</option>
+                    <option value="history">History &amp; Culture</option>
+                    <option value="city">City &amp; Shopping</option>
                 </select>
 
                 <button type="submit">Find My Trip</button>
@@ -64,73 +56,52 @@
         <section id="tripSection" class="results" hidden>
             <h2>Your Trip Itinerary</h2>
             <div id="tripResults"></div>
-
             <div id="mapSection" class="map-section" hidden>
                 <h2>Explore Your Destination</h2>
-
                 <p>View your destination on Google Maps.</p>
-
-                <iframe
-                    id="destinationMap"
-                    title="Destination Map"
-                    width="100%"
-                    height="350"
-                    style="border:0; border-radius:12px;"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen>
-                </iframe>
-
-                <a id="directionsLink"
-                   class="map-button"
-                   href="#"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Get Directions on Google Maps
-                </a>
+                <iframe id="destinationMap" title="Destination Map" width="100%" height="350"
+                    style="border:0; border-radius:12px;" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <a id="directionsLink" class="map-button" href="#" target="_blank"
+                    rel="noopener noreferrer">Get Directions on Google Maps</a>
             </div>
         </section>
-     
-    <section id="savedTripsSection" class="results">
-    <h2>My Saved Trips</h2>
-    <div id="savedTripsList"></div>
-    </section>
-   
-<section id="expenseSection" class="results">
-    <h2>Travel Expense Tracker</h2>
 
-    <form id="expenseForm">
-        <label for="expenseName">Expense Name</label>
-        <input type="text" id="expenseName"
-            placeholder="Example: Hotel Booking" required>
+        <section id="savedTripsSection" class="results">
+            <h2>My Saved Trips</h2>
+            <div id="savedTripsList"></div>
+        </section>
 
-        <label for="expenseCategory">Category</label>
-        <select id="expenseCategory" required>
-            <option value="">Select Category</option>
-            <option value="Food">Food</option>
-            <option value="Hotel">Hotel</option>
-            <option value="Transport">Transport</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Other">Other</option>
-        </select>
+        <section id="expenseSection" class="results">
+            <h2>Travel Expense Tracker</h2>
+            <form id="expenseForm">
+                <label for="expenseName">Expense Name</label>
+                <input type="text" id="expenseName" placeholder="Example: Hotel Booking" required>
 
-        <label for="expenseAmount">Amount (₹)</label>
-        <input type="number" id="expenseAmount"
-            min="1" placeholder="Enter amount" required>
+                <label for="expenseCategory">Category</label>
+                <select id="expenseCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Other">Other</option>
+                </select>
 
-        <button type="submit">Add Expense</button>
-    </form>
+                <label for="expenseAmount">Amount (₹)</label>
+                <input type="number" id="expenseAmount" min="1" placeholder="Enter amount" required>
+                <button type="submit">Add Expense</button>
+            </form>
 
-    <h3 id="totalExpense">Total Expenses: ₹0</h3>
-    <h3 id="remainingBudget">Remaining Budget: ₹0</h3>
-    <div id="expenseList"></div>
-</section>
-
+            <h3 id="totalExpense">Total Expenses: ₹0</h3>
+            <h3 id="remainingBudget">Remaining Budget: ₹0</h3>
+            <div id="expenseList"></div>
+        </section>
     </main>
 
     <footer>
         <p>TravelMate | Explore More, Worry Less</p>
-        <p>Note: Recommendations are demo estimates, not live travel prices.</p>
+        <p>Note: Recommendations and budget splits are estimates, not live travel prices.</p>
     </footer>
 
     <script src="script.js"></script>
