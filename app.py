@@ -238,7 +238,7 @@ If verified places are insufficient, clearly say so instead of inventing places.
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2000}
             },
-            timeout=90
+            timeout=(15,90)
         )
         if not ai_response.ok:
             app.logger.error("Gemini API returned %s: %s", ai_response.status_code, ai_response.text[:500])
