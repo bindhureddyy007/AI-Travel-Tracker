@@ -6,7 +6,9 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
+from dotenv import load_dotenv
 
+load_dotenv()
 # Keep both API keys in your hosting provider's environment variables.
 GEOAPIFY_API_KEY = os.environ.get("GEOAPIFY_API_KEY")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
