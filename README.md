@@ -1,84 +1,69 @@
-# ✈️ AI Travel Tracker
+# AI Travel Tracker ✈️
 
-A smart travel planning web application developed to help users explore destinations, create personalized day-wise itineraries, and manage travel expenses efficiently through a clean, responsive, and interactive interface. This project integrates location-based place discovery, itinerary organization, Google Maps navigation, and budget tracking into a single platform.
+An AI-powered travel planning web application that helps users discover destinations, explore nearby attractions, generate personalized travel itineraries, navigate through Google Maps, and manage travel expenses in one place.
 
----
+## 🌍 Live Demo
 
-## 📖 Overview
+[Visit AI Travel Tracker](https://ai-travel-tracker.onrender.com)
 
-AI Travel Tracker is designed to simplify the travel planning process by providing users with an organized way to plan their trips. Users can enter a destination, select their travel interests, discover nearby places, and organize their visits according to the number of travel days.
+## 📌 Project Overview
 
-The application uses the Geoapify API to retrieve location-based recommendations and provides features for managing saved trips and tracking expenses. It helps users plan their journeys while keeping their budget organized.
+AI Travel Tracker simplifies travel planning by combining Artificial Intelligence with location-based services.
 
----
+Users can enter their travel preferences, destination, number of days, and budget to receive AI-generated travel advice and personalized day-wise itineraries. The application also provides nearby place recommendations, Google Maps navigation, trip management, and expense tracking.
 
-## ⭐ Key Features
+## ✨ Key Features
 
-- **Destination Search:** Search for travel destinations.
-- **Interest-Based Place Discovery:** Find places based on selected travel interests.
-- **Dynamic Recommendations:** Retrieve nearby places using the Geoapify API.
-- **Day-Wise Itinerary:** Organize places according to the number of travel days.
-- **Place Assignment:** Assign recommended places to specific days.
-- **Smart Place Organization:** Display up to 3 main places per day and show additional places separately.
-- **Google Maps Integration:** View locations and access directions.
+- **AI Itinerary Generation:** Uses Google Gemini API to generate personalized day-wise travel itineraries, travel tips, and budget suggestions.
+- **Destination Recommendations:** Suggests destinations based on travel interests and budget.
+- **Nearby Places Discovery:** Retrieves real-world places and attractions using Geoapify API.
+- **Day-wise Travel Planning:** Allows users to assign places to different travel days.
+- **Google Maps Integration:** Displays destination maps and provides directions and individual place links.
 - **Trip Management:** Save, edit, and delete travel plans.
-- **Expense Tracker:** Add, edit, and delete travel expenses.
-- **Budget Calculation:** Calculate total expenses and remaining budget.
-- **Responsive UI:** Provides a user-friendly experience across different screen sizes.
-
----
+- **Expense Tracker:** Add, edit, delete, and categorize travel expenses.
+- **Budget Management:** Calculates total expenses and remaining budget.
+- **Responsive Design:** Provides a user-friendly interface across different screen sizes.
 
 ## 🛠️ Tech Stack
 
-The application is developed using the following technologies:
+| Technology        | Purpose                         |
+| ----------------- | ------------------------------- |
+| HTML5             | Web page structure              |
+| CSS3              | Styling and responsive design   |
+| JavaScript        | Frontend functionality          |
+| Python            | Backend development             |
+| Flask             | Backend framework               |
+| Google Gemini API | AI-powered itinerary generation |
+| Geoapify API      | Location-based place discovery  |
+| Google Maps       | Maps and navigation             |
+| LocalStorage      | Saving trips and expenses       |
+| Render            | Application deployment          |
+| Git & GitHub      | Version control                 |
 
-- **HTML5** – Structures the web application.
-- **CSS3** – Provides styling and responsive layouts.
-- **JavaScript** – Handles frontend functionality and user interactions.
-- **Python** – Used for backend development.
-- **Flask** – Handles backend API requests.
-- **Geoapify API** – Provides location-based place information.
-- **LocalStorage** – Stores saved trips and expenses in the browser.
-- **Git & GitHub** – Used for version control and source code management.
-- **Render** – Used for application deployment.
+## ⚙️ Application Workflow
 
----
+1. Enter the starting location and destination.
+2. Select travel days, budget, and interests.
+3. Discover recommended destinations or explore places near the selected destination.
+4. Generate a personalized itinerary using Gemini AI.
+5. View recommended places and Google Maps links.
+6. Save and manage travel plans.
+7. Track travel expenses and monitor the remaining budget.
 
-## 🏗️ Project Architecture
-
-AI Travel Tracker follows a frontend-backend architecture in which the frontend communicates with the Flask backend to retrieve location-based information.
+## 📂 Project Structure
 
 ```text
 AI-Travel-Tracker/
 │
+├── app.py
 ├── index.html
 ├── style.css
 ├── script.js
-├── app.py
 ├── requirements.txt
-└── .env
+└── README.md
 ```
 
-**Architecture Components:**
-
-- **Frontend Layer:** Handles user inputs, displays recommended places, and manages itinerary and expense interactions.
-- **Backend Layer:** Flask processes requests received from the frontend.
-- **API Integration Layer:** Geoapify API provides nearby places based on the destination and selected interest.
-- **Storage Layer:** Browser LocalStorage maintains saved trips and expense records.
-- **Deployment Layer:** Render hosts the application.
-
----
-
-## ⚙️ Installation and Setup Guide
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-- Python 3.x
-- Git
-- Geoapify API Key
-- Web Browser
+## 🚀 Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -100,67 +85,48 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project directory and add:
+Create a `.env` file in the project directory and add your API keys:
 
 ```env
-GEOAPIFY_API_KEY=your_api_key_here
+GEOAPIFY_API_KEY=your_geoapify_api_key
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder with your Geoapify API key.
+**Note:** Never upload API keys or the `.env` file to GitHub.
 
-### 5. Run the Application
+### 5. Run the Flask Application
 
 ```bash
 python app.py
 ```
 
-Open the local address displayed in the terminal to access the application.
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🔐 API Integrations
+
+- **Google Gemini API:** Generates AI-based travel itineraries and travel suggestions.
+- **Geoapify API:** Fetches nearby attractions and location-based recommendations.
+- **Google Maps:** Provides destination maps and navigation links.
+
+## 🔮 Future Enhancements
+
+- Weather forecast integration.
+- Hotel and transportation recommendations.
+- User authentication and cloud-based trip storage.
+- More personalized AI travel recommendations.
+
+## 👩‍💻 Developer
+
+**Hima Bindu Kandi**
+
+GitHub: [@bindhureddyy007](https://github.com/bindhureddyy007)
 
 ---
 
-## 🔄 System Workflow
+⭐ If you find this project useful, consider giving it a star!
 
-1. The user enters a destination, number of travel days, budget, and travel interest.
-2. The frontend sends a request to the Flask backend.
-3. Flask communicates with the Geoapify API.
-4. Geoapify returns relevant location-based place information.
-5. The backend sends the retrieved information to the frontend.
-6. Recommended places are displayed to the user.
-7. The user assigns places to different travel days.
-8. The application organizes the selected places into a day-wise itinerary.
-9. Users can view locations and directions through Google Maps.
-10. Users can save, edit, or delete their travel plans.
-11. The expense tracker helps users manage expenses and calculate their remaining budget.
-
----
-
-## 🔐 Security and Validation
-
-- **API Key Protection:** The Geoapify API key is stored using environment variables.
-- **Environment Configuration:** Sensitive configuration values should not be uploaded to GitHub.
-- **API Error Handling:** Handles API request failures and unsuccessful responses.
-- **Input Validation:** Travel inputs should be checked before processing requests.
-- **Expense Validation:** Expense and budget values should be validated before calculations.
-- **Local Data Storage:** LocalStorage is used for trip and expense data. It is not intended for storing sensitive information.
-
----
-
-## 🌐 Live Application
-
-**Live Demo:** https://ai-travel-tracker.onrender.com
-
-**GitHub Repository:** https://github.com/bindhureddyy007/AI-Travel-Tracker
-
----
-
-## 🎯 Project Objective
-
-The main objective of AI Travel Tracker is to simplify travel planning by combining destination discovery, personalized itinerary organization, map navigation, and expense tracking into one convenient web application.
-
----
-
-## 👩‍💻 Developed By
-
-**Hima Bindu**
-
-GitHub: https://github.com/bindhureddyy007
+**AI Travel Tracker – Plan Smarter, Travel Better.**
