@@ -194,7 +194,7 @@ IMPORTANT RULES:
 4. If there are not enough places, clearly mention that.
 5. Keep the itinerary realistic and budget-conscious.
 6. Keep the response under 350 words.
-7. Treat all budget amounts as estimates."""
+7. Treat all budget amounts as estimates.
 STRICT OUTPUT REQUIREMENT:
 
 Your response MUST contain a detailed itinerary.
@@ -228,7 +228,7 @@ Transportation:
 Activities:
 Other expenses:
 
-If verified places are insufficient, clearly say so instead of inventing places.
+If verified places are insufficient, clearly say so instead of inventing places."""
 
     try:
         ai_response = requests.post(
