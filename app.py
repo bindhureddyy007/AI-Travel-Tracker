@@ -196,6 +196,7 @@ IMPORTANT RULES:
 7. Treat all budget amounts as estimates."""
 
 
+    
     try:
         ai_response = requests.post(
             GEMINI_URL,
