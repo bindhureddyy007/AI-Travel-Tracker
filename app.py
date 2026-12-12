@@ -143,25 +143,58 @@ def ai_summary():
                 "category": str(item.get("category", ""))[:120]
             })
 
-    prompt = f"""You are a helpful travel-planning assistant.
-Create concise, practical advice for this trip:
+  
+prompt = f"""You are an expert travel planning assistant.
+
+Create a practical day-wise travel itinerary.
+
 Destination: {destination}
 Trip duration: {days} days
-Total budget supplied by the user: INR {budget:,.0f}
+Total budget: INR {budget:,.0f}
 Travel interest: {interest or 'not specified'}
-Places supplied by the places service: {clean_places or 'No verified places supplied'}
 
-Respond in plain text with these headings:
+Available verified places:
+{clean_places or 'No verified places supplied'}
+
+Follow this exact format:
+
 TRIP SUMMARY
-DAY-WISE IDEA
-TRAVEL TIPS (give 3 tips)
-SUGGESTED BUDGET SPLIT
+Give a short overview of the trip.
 
-Use the supplied places when suggesting visits. Do not invent places, addresses,
-opening hours, ticket prices, travel times or live availability. If the supplied
-place list is empty or insufficient, say so clearly. Treat the budget split as
-an approximate planning suggestion, not verified prices. Keep the answer under
-220 words. Do not claim that you checked live prices or opening hours."""
+DAY-WISE ITINERARY
+
+For each day from Day 1 to Day {days}, provide:
+
+Morning:
+- Suggest one suitable place and activity.
+
+Afternoon:
+- Suggest one suitable place and activity.
+
+Evening:
+- Suggest one suitable place and activity.
+
+For every place, briefly explain why it is worth visiting.
+
+TRAVEL TIPS
+Give 3 practical tips.
+
+SUGGESTED BUDGET SPLIT
+Suggest approximate amounts for:
+- Food
+- Transportation
+- Activities and entry fees
+- Other expenses
+
+IMPORTANT RULES:
+1. Use only places from the supplied verified places list.
+2. Do not repeat the same place on multiple days.
+3. Do not invent places, prices, addresses or opening hours.
+4. If there are not enough places, clearly mention that.
+5. Keep the itinerary realistic and budget-conscious.
+6. Keep the response under 350 words.
+7. Treat all budget amounts as estimates."""
+
 
     try:
         ai_response = requests.post(
