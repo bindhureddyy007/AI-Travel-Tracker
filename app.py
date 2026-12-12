@@ -195,6 +195,40 @@ IMPORTANT RULES:
 5. Keep the itinerary realistic and budget-conscious.
 6. Keep the response under 350 words.
 7. Treat all budget amounts as estimates."""
+STRICT OUTPUT REQUIREMENT:
+
+Your response MUST contain a detailed itinerary.
+Do not return only a trip title or one-line summary.
+
+Use this exact structure:
+
+TRIP SUMMARY:
+[Write 2-3 sentences]
+
+DAY 1:
+Morning: [Place and activity]
+Afternoon: [Place and activity]
+Evening: [Place and activity]
+
+DAY 2:
+Morning: [Place and activity]
+Afternoon: [Place and activity]
+Evening: [Place and activity]
+
+Repeat this structure for every remaining day.
+
+TRAVEL TIPS:
+1.
+2.
+3.
+
+BUDGET BREAKDOWN:
+Food:
+Transportation:
+Activities:
+Other expenses:
+
+If verified places are insufficient, clearly say so instead of inventing places.
 
     try:
         ai_response = requests.post(
@@ -202,7 +236,7 @@ IMPORTANT RULES:
             headers={"x-goog-api-key": GEMINI_API_KEY},
             json={
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.7, "maxOutputTokens": 500}
+                "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2000}
             },
             timeout=35
         )
