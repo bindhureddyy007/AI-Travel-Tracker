@@ -277,11 +277,17 @@ const selectionList = document.createElement("div");
 const placeAssignments = [];
 
 place.places.forEach((placeInfo, index) => {
+    // Demo destinations use strings; live Geoapify results use objects.
+    // Normalize both formats so the itinerary displays place names correctly.
+    const normalizedPlace = typeof placeInfo === "string"
+        ? { name: placeInfo, address: "Address unavailable", category: "General" }
+        : placeInfo;
+
     const card = document.createElement("div");
     card.className = "recommendation-card";
 
     const name = document.createElement("h4");
-    name.textContent = placeInfo.name;
+    name.textContent = normalizedPlace.name;
 
     const daySelect = document.createElement("select");
 
@@ -302,7 +308,7 @@ place.places.forEach((placeInfo, index) => {
     selectionList.appendChild(card);
 
     placeAssignments.push({
-        place: placeInfo,
+        place: normalizedPlace,
         selector: daySelect
     });
 });
@@ -315,6 +321,89 @@ generateButton.textContent = "Generate My Itinerary";
 const itineraryOutput = document.createElement("div");
 tripResults.appendChild(generateButton);
 tripResults.appendChild(itineraryOutput);
+
+// GEMINI AI TRAVEL ASSISTANT
+const aiSection = document.createElement("section");
+aiSection.className = "ai-section";
+
+const aiHeading = document.createElement("h3");
+aiHeading.textContent = "AI Travel Assistant";
+
+const aiDescription = document.createElement("p");
+aiDescription.textContent = "Get a trip summary, practical travel tips and a suggested budget split based on your trip details.";
+
+const aiButton = document.createElement("button");
+aiButton.type = "button";
+aiButton.className = "ai-button";
+aiButton.textContent = "Generate AI Travel Advice";
+
+const aiOutput = document.createElement("div");
+aiOutput.className = "ai-output";
+aiOutput.setAttribute("aria-live", "polite");
+
+aiSection.appendChild(aiHeading);
+aiSection.appendChild(aiDescription);
+aiSection.appendChild(aiButton);
+aiSection.appendChild(aiOutput);
+tripResults.appendChild(aiSection);
+
+aiButton.addEventListener("click", async function () {
+    aiButton.disabled = true;
+    aiButton.textContent = "Generating AI advice...";
+    aiOutput.textContent = "Gemini is preparing your travel advice. Please wait...";
+
+    // The predefined demo destinations contain place names as strings,
+    // while Geoapify returns place objects. Convert both to one safe format.
+    const aiPlaces = (place.places || []).slice(0, 15).map(item => {
+        if (typeof item === "string") {
+            return { name: item, address: "", category: "" };
+        }
+        return {
+            name: String(item.name || ""),
+            address: String(item.address || ""),
+            category: String(item.category || "")
+        };
+    });
+
+    try {
+        const response = await fetch("https://ai-travel-tracker.onrender.com/api/ai-summary", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                destination: place.name,
+                days: days,
+                budget: dailyBudget * days,
+                interest: document.getElementById("interest").value,
+                places: aiPlaces
+            })
+        });
+
+    const responseText = await response.text();
+
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch {
+    throw new Error(
+        "Server returned an empty or invalid response. Please check Render logs."
+    );
+}
+
+if (!response.ok) {
+    throw new Error(data.error || "Unable to generate AI advice.");
+}
+
+        aiOutput.textContent = data.summary || "No AI advice was returned.";
+        aiOutput.classList.add("ai-output-ready");
+    } catch (error) {
+        aiOutput.textContent = error.message || "AI service unavailable. Please try again.";
+        aiOutput.classList.remove("ai-output-ready");
+    } finally {
+        aiButton.disabled = false;
+        aiButton.textContent = "Generate AI Travel Advice";
+    }
+});
 
 generateButton.addEventListener("click", function () {
     itineraryOutput.innerHTML = "";
